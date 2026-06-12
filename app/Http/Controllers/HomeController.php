@@ -10,12 +10,12 @@ use function Laravel\Prompts\text;
 class HomeController extends Controller
 {
     public function index() {
-        $topAnime = Http::get('https://api.jikan.moe/v4/top/anime', [
-            'limit' => 10
+        $topAnimes = Http::get('https://api.jikan.moe/v4/top/anime', [
+            'limit' => 25
         ])->json('data');
 
         return inertia("Home/Index", [
-            'topAnime' => $topAnime
+            'topAnimes' => $topAnimes
         ]);
     }
 }
