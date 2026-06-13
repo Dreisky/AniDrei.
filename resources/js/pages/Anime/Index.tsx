@@ -6,6 +6,7 @@ import HeroBanner from '@/components/hero-banner';
 import { Clock, Flame, Star, Tv, ArrowRight } from 'lucide-react';
 
 import { Link } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 
 export default function Index({
     topAnimes,
@@ -88,10 +89,12 @@ export default function Index({
                         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
                             {data.map((anime) => (
                                 <div>
-                                    <AnimeCard
+                                    <Link
                                         key={anime.mal_id}
-                                        anime={anime}
-                                    />
+                                        href={route('anime.show', anime.mal_id)}
+                                    >
+                                        <AnimeCard anime={anime} />
+                                    </Link>
                                 </div>
                             ))}
                         </div>

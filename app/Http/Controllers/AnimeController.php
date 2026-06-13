@@ -7,12 +7,30 @@ use Illuminate\Support\Facades\Http;
 
 use function Laravel\Prompts\text;
 
-class HomeController extends Controller
+class AnimeController extends Controller
 {
-    public function index() {
+    public function index() 
+    {
         $topAnimes = Http::get('https://api.jikan.moe/v4/top/anime', [
             'limit' => 5
         ])->json('data');
+
+        $topAnimes = collect($topAnimes)->map(function ($anime) {
+            $response = Http::post('https://graphql.anilist.co', [
+                'query' => '
+                    query ($malId: Int) {
+                        Media(idMal: $malId, type: ANIME) {
+                            bannerImage
+                        }
+                    }
+                ',
+                'variables' => ['malId' => $anime['mal_id']],
+            ])->json();
+
+            $anime['banner_image'] = $response['data']['Media']['bannerImage'] ?? null;
+
+            return $anime;
+        })->toArray();
 
         $trendingAnimes = Http::get('https://api.jikan.moe/v4/anime', [
             'order_by' => 'members',
@@ -35,12 +53,21 @@ class HomeController extends Controller
             'limit' => 12
         ])->json('data');
 
-        return inertia("Home/Index", [
+        return inertia("Anime/Index", [
             'topAnimes' => $topAnimes,
             'trendingAnimes' => $trendingAnimes,
             'inSeasonAnimes' => $inSeasonAnimes,
             'popularAnimes' => $popularAnimes,
             'upcomingAnimes' => $upcomingAnimes
+        ]);
+    }
+
+    public function show($anime) 
+    {
+        $anime = Http::get("https://api.jikan.moe/v4/anime/{$anime}/full")->json('data');
+
+        return inertia("Anime/Show", [
+            'anime' => $anime,
         ]);
     }
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 
 interface Anime {
     mal_id: number;
@@ -13,6 +14,7 @@ interface Anime {
     studios: { name: string }[];
     trailer?: { embed_url?: string };
     images: { jpg: { large_image_url: string } };
+    banner_image?: string | null;
 }
 
 export default function HeroBanner({ animes }: { animes: Anime[] }) {
@@ -29,9 +31,11 @@ export default function HeroBanner({ animes }: { animes: Anime[] }) {
 
     const embedUrl = anime.trailer?.embed_url;
     const match = embedUrl?.match(/embed\/([a-zA-Z0-9_-]+)/);
-    const landscape = match
-        ? `https://img.youtube.com/vi/${match[1]}/maxresdefault.jpg`
-        : anime.images.jpg.large_image_url;
+    const landscape =
+        anime.banner_image ??
+        (match
+            ? `https://img.youtube.com/vi/${match[1]}/maxresdefault.jpg`
+            : anime.images.jpg.large_image_url);
 
     return (
         <div className="relative h-[540px] w-full overflow-hidden">
@@ -103,7 +107,10 @@ export default function HeroBanner({ animes }: { animes: Anime[] }) {
                         </p>
 
                         {/* BUTTON */}
-                        <Link className="inline-flex items-center gap-2 rounded bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700">
+                        <Link
+                            href={route('anime.show', anime.mal_id)}
+                            className="inline-flex items-center gap-2 rounded bg-red-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-red-700"
+                        >
                             ▶ View details
                         </Link>
                     </div>
