@@ -1,17 +1,20 @@
 import AppLayout from '@/Layouts/AppLayout';
 
 import AnimeCard from '@/components/anime-card';
+import HeroBanner from '@/components/hero-banner';
 
 import { Clock, Flame, Star, Tv, ArrowRight } from 'lucide-react';
 
 import { Link } from '@inertiajs/react';
 
 export default function Index({
+    topAnimes,
     trendingAnimes,
     inSeasonAnimes,
     popularAnimes,
     upcomingAnimes,
 }: {
+    topAnimes: any[];
     trendingAnimes: any[];
     inSeasonAnimes: any[];
     popularAnimes: any[];
@@ -66,6 +69,8 @@ export default function Index({
 
     return (
         <>
+            <HeroBanner animes={topAnimes.slice(0, 5)} />
+
             <main className="mx-auto max-w-7xl space-y-12 p-6">
                 {sections.map(({ title, data, icon }) => (
                     <section key={title}>
@@ -82,7 +87,12 @@ export default function Index({
 
                         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
                             {data.map((anime) => (
-                                <AnimeCard key={anime.mal_id} anime={anime} />
+                                <div>
+                                    <AnimeCard
+                                        key={anime.mal_id}
+                                        anime={anime}
+                                    />
+                                </div>
                             ))}
                         </div>
                     </section>
