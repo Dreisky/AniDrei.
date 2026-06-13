@@ -1,9 +1,11 @@
 import AppLayout from '@/Layouts/AppLayout';
 
+import HeroBanner from '@/components/show-hero-banner ';
+
 export default function Show({ anime }: { anime: any }) {
     return (
         <div>
-            <p>{anime.title}</p>
+            <HeroBanner anime={anime} />
         </div>
     );
 }

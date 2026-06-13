@@ -15,23 +15,6 @@ class AnimeController extends Controller
             'limit' => 5
         ])->json('data');
 
-        $topAnimes = collect($topAnimes)->map(function ($anime) {
-            $response = Http::post('https://graphql.anilist.co', [
-                'query' => '
-                    query ($malId: Int) {
-                        Media(idMal: $malId, type: ANIME) {
-                            bannerImage
-                        }
-                    }
-                ',
-                'variables' => ['malId' => $anime['mal_id']],
-            ])->json();
-
-            $anime['banner_image'] = $response['data']['Media']['bannerImage'] ?? null;
-
-            return $anime;
-        })->toArray();
-
         $trendingAnimes = Http::get('https://api.jikan.moe/v4/anime', [
             'order_by' => 'members',
             'sort'     => 'desc',
