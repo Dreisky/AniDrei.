@@ -4,9 +4,9 @@ import HeroBanner from '@/components/show-hero-banner ';
 
 export default function Show({ anime }: { anime: any }) {
     return (
-        <div>
+        <>
             <HeroBanner anime={anime} />
-        </div>
+        </>
     );
 }
 

@@ -11,10 +11,22 @@ class AnimeController extends Controller
 {
     public function index() 
     {
+        return inertia("Anime/Index");
+    }
+
+    public function top()
+    {
         $topAnimes = Http::get('https://api.jikan.moe/v4/top/anime', [
             'limit' => 5
         ])->json('data');
 
+        return response()->json([
+            'topAnimes' => $topAnimes
+        ]);
+    }
+
+    public function trending()
+    {
         $trendingAnimes = Http::get('https://api.jikan.moe/v4/anime', [
             'order_by' => 'members',
             'sort'     => 'desc',
@@ -22,25 +34,42 @@ class AnimeController extends Controller
             'limit' => 12
         ])->json('data');
 
+        return response()->json([
+            'trendingAnimes' => $trendingAnimes
+        ]);
+    }
+
+    public function inSeason()
+    {
         $inSeasonAnimes = Http::get('https://api.jikan.moe/v4/seasons/now', [
             'limit' => 12
         ])->json('data');
 
+        return response()->json([
+            'inSeasonAnimes' => $inSeasonAnimes
+        ]);
+    }
+
+    public function popular()
+    {
         $popularAnimes = Http::get('https://api.jikan.moe/v4/top/anime', [
             'filter' => "bypopularity",
             'limit' => 12
         ])->json('data');
 
+        return response()->json([
+            'popularAnimes' => $popularAnimes
+        ]);
+    }
+
+    public function upcoming()
+    {
         $upcomingAnimes = Http::get('https://api.jikan.moe/v4/seasons/upcoming', [
             'order_by' => "members",
             'limit' => 12
         ])->json('data');
 
-        return inertia("Anime/Index", [
-            'topAnimes' => $topAnimes,
-            'trendingAnimes' => $trendingAnimes,
-            'inSeasonAnimes' => $inSeasonAnimes,
-            'popularAnimes' => $popularAnimes,
+        return response()->json([
             'upcomingAnimes' => $upcomingAnimes
         ]);
     }
