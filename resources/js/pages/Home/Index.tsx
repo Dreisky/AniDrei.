@@ -2,17 +2,92 @@ import AppLayout from '@/Layouts/AppLayout';
 
 import AnimeCard from '@/components/anime-card';
 
-export default function Index({ topAnimes }: { topAnimes: any[] }) {
+import { Clock, Flame, Star, Tv, ArrowRight } from 'lucide-react';
+
+import { Link } from '@inertiajs/react';
+
+export default function Index({
+    trendingAnimes,
+    inSeasonAnimes,
+    popularAnimes,
+    upcomingAnimes,
+}: {
+    trendingAnimes: any[];
+    inSeasonAnimes: any[];
+    popularAnimes: any[];
+    upcomingAnimes: any[];
+}) {
+    const sections = [
+        {
+            title: 'Trending',
+            data: trendingAnimes,
+            icon: (
+                <Flame
+                    size={32}
+                    strokeWidth={3}
+                    className="rounded bg-red-100 p-2 text-red-600"
+                />
+            ),
+        },
+        {
+            title: 'In Season',
+            data: inSeasonAnimes,
+            icon: (
+                <Tv
+                    size={32}
+                    strokeWidth={3}
+                    className="rounded bg-blue-100 p-2 text-blue-600"
+                />
+            ),
+        },
+        {
+            title: 'Popular',
+            data: popularAnimes,
+            icon: (
+                <Star
+                    size={32}
+                    strokeWidth={3}
+                    className="rounded bg-yellow-100 p-2 text-yellow-600"
+                />
+            ),
+        },
+        {
+            title: 'Upcoming',
+            data: upcomingAnimes,
+            icon: (
+                <Clock
+                    size={32}
+                    strokeWidth={3}
+                    className="rounded bg-green-100 p-2 text-green-600"
+                />
+            ),
+        },
+    ];
+
     return (
         <>
-            <section className="mx-auto max-w-7xl p-6">
-                <h1 className="mb-4">Top Anime's</h1>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-                    {topAnimes.map((anime) => (
-                        <AnimeCard anime={anime} />
-                    ))}
-                </div>
-            </section>
+            <main className="mx-auto max-w-7xl space-y-12 p-6">
+                {sections.map(({ title, data, icon }) => (
+                    <section key={title}>
+                        <div className="mb-4 flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                {icon}
+                                <h1 className="text-xl font-bold"> {title}</h1>
+                            </div>
+                            <Link className="flex items-center gap-1 text-sm text-blue-500">
+                                View All
+                                <ArrowRight size={14} />
+                            </Link>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
+                            {data.map((anime) => (
+                                <AnimeCard key={anime.mal_id} anime={anime} />
+                            ))}
+                        </div>
+                    </section>
+                ))}
+            </main>
         </>
     );
 }

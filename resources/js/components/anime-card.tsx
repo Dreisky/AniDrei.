@@ -48,7 +48,7 @@ export default function AnimeCard({ anime }: { anime: any }) {
             {/* TEXT — always on top */}
             <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/100 to-transparent p-3">
                 <p className="text-md line-clamp-2 leading-5 font-bold tracking-tight text-white">
-                    {anime.title}
+                    {anime.title_english}
                 </p>
                 <p className="text-sm text-white/60">
                     {anime.year} · {anime.genres?.[0]?.name}
