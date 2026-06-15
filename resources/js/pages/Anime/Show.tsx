@@ -7,15 +7,18 @@ import Trailer from '@/components/section-trailer';
 import Characters from '@/components/section-characters';
 import Episodes from '@/components/section-episodes';
 import Information from '@/components/section-information';
+import ThemeSongs from '@/components/section-theme-songs';
 
 export default function Show({
     anime,
     characters,
     episodes,
+    themeSongs,
 }: {
     anime: any;
     characters: any;
     episodes: any;
+    themeSongs: any;
 }) {
     return (
         <>
@@ -32,8 +35,9 @@ export default function Show({
 
                         <Episodes episodes={episodes} />
                     </div>
-                    <div>
+                    <div className="space-y-8">
                         <Information anime={anime} />
+                        <ThemeSongs songs={themeSongs} />
                     </div>
                 </div>
             </main>

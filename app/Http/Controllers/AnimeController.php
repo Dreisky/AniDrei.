@@ -83,11 +83,13 @@ class AnimeController extends Controller
         $episodes = collect(
             Http::get("https://api.jikan.moe/v4/anime/{$anime}/episodes")->json('data')
         )->take(14)->values()->all();
+        $themeSongs = Http::get("https://api.jikan.moe/v4/anime/{$anime}/themes")->json('data');
 
         return inertia("Anime/Show", [
             'anime' => $animeData,
             'characters' => $characters,
-            'episodes' => $episodes
+            'episodes' => $episodes,
+            'themeSongs' => $themeSongs
         ]);
     }
 }
