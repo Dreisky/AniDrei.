@@ -6,6 +6,7 @@ import Synopsis from '@/components/section-synopsis';
 import Trailer from '@/components/section-trailer';
 import Characters from '@/components/section-characters';
 import Episodes from '@/components/section-episodes';
+import Information from '@/components/section-information';
 
 export default function Show({
     anime,
@@ -20,14 +21,21 @@ export default function Show({
         <>
             <HeroBanner anime={anime} />
 
-            <main className="mx-auto w-full max-w-7xl space-y-12 p-6">
-                <Synopsis synopsis={anime.synopsis} />
+            <main className="mx-auto w-full max-w-7xl p-6">
+                <div className="grid gap-8 md:grid-cols-3">
+                    <div className="space-y-12 md:col-span-2">
+                        <Synopsis synopsis={anime.synopsis} />
 
-                <Trailer trailer={anime.trailer.embed_url} />
+                        <Trailer trailer={anime.trailer.embed_url} />
 
-                <Characters characters={characters} />
+                        <Characters characters={characters} />
 
-                <Episodes episodes={episodes} />
+                        <Episodes episodes={episodes} />
+                    </div>
+                    <div>
+                        <Information anime={anime} />
+                    </div>
+                </div>
             </main>
         </>
     );
