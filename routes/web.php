@@ -11,3 +11,7 @@ Route::get('/anime/popular', [AnimeController::class, "popular"])->name("anime.p
 Route::get('/anime/upcoming', [AnimeController::class, "upcoming"])->name("anime.upcoming");
 
 Route::get('anime/{anime}', [AnimeController::class, "show"])->name("anime.show");
+Route::get('/anime/{anime}/data', [AnimeController::class, 'anime'])->name('anime.data');
+Route::get('anime/{anime}/characters', [AnimeController::class,  'characters'])->name("anime.characters");
+Route::get('anime/{anime}/episodes', [AnimeController::class,  'episodes'])->name("anime.episodes");
+Route::get('anime/{anime}/themeSongs', [AnimeController::class,  'themeSongs'])->name("anime.themeSongs");

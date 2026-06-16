@@ -15,7 +15,7 @@ export default function ThemeSongs({ songs }: { songs: any }) {
                         <span>Opening</span>
                         <div className="mt-2 space-y-2">
                             {songs.openings.map((opening: string) => (
-                                <div className="rounded-lg bg-muted p-3 transition duration-300 hover:bg-red-950">
+                                <div className="rounded-lg bg-muted p-3 transition duration-300 hover:bg-red-900">
                                     <p className="flex gap-2">
                                         <Play size={14} />
                                         {opening}
@@ -28,7 +28,7 @@ export default function ThemeSongs({ songs }: { songs: any }) {
                         <span>Ending</span>
                         <div className="mt-2 space-y-2">
                             {songs.endings.map((ending: string) => (
-                                <div className="rounded-lg bg-muted p-3 transition duration-300 hover:bg-red-950">
+                                <div className="rounded-lg bg-muted p-3 transition duration-300 hover:bg-red-900">
                                     <p className="flex gap-2">
                                         <Play size={14} />
                                         {ending}
