@@ -57,10 +57,14 @@ export default function AnimeCard({ anime }: { anime: any }) {
 
             {/* Ratings */}
             <div className="absolute top-0 right-0 left-0 flex w-full items-center justify-between px-3 py-2">
-                <div className="flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-xs font-medium text-white">
-                    <Star fill="yellow" strokeWidth={0} size={14} />
-                    {anime.score}
-                </div>
+                {anime.score ? (
+                    <div className="flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 text-xs font-medium text-white">
+                        <Star fill="yellow" strokeWidth={0} size={14} />
+                        {anime.score}
+                    </div>
+                ) : (
+                    <div></div>
+                )}
 
                 <div className="flex items-center gap-1 rounded-md bg-purple-600 px-2 py-1 text-xs font-medium text-white">
                     {anime.type}
