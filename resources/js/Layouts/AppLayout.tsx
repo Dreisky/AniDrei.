@@ -1,4 +1,5 @@
 import Nav from '@/components/nav';
+import Footer from '@/components/footer';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
     return (
@@ -6,6 +7,8 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <Nav />
 
             <div className="py-[48px]">{children}</div>
+
+            <Footer />
         </div>
     );
 }

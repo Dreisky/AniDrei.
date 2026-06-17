@@ -265,7 +265,9 @@ export const AnimatedThemeToggler = ({
       className={cn(className)}
       {...props}
     >
-      {isDark ? <Sun /> : <Moon />}
+      <div className="p-1 border border-2 rounded-lg ">
+        {isDark ? <Sun size={20} /> : <Moon size={20} />}
+      </div>
       <span className="sr-only">Toggle theme</span>
     </button>
   )
