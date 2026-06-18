@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AnimeController;
+use App\Http\Controllers\AnimePageController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [AnimeController::class, "index"]);
@@ -15,3 +16,6 @@ Route::get('/anime/{anime}/data', [AnimeController::class, 'anime'])->name('anim
 Route::get('anime/{anime}/characters', [AnimeController::class,  'characters'])->name("anime.characters");
 Route::get('anime/{anime}/episodes', [AnimeController::class,  'episodes'])->name("anime.episodes");
 Route::get('anime/{anime}/themeSongs', [AnimeController::class,  'themeSongs'])->name("anime.themeSongs");
+
+Route::get('trending', [AnimePageController::class, "trending"])->name("anime.page.trending");
+

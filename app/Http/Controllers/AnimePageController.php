@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+
+class AnimePageController extends Controller
+{
+    public function trending(Request $request) 
+    {
+        $page = $request->query('page', 1);
+
+        $response = Http::get('https://api.jikan.moe/v4/anime', [
+            'page' => $page,
+            'order_by' => 'members',
+            'sort'     => 'desc',
+            'status'   => 'airing',
+            'limit' => 24
+        ])->json();
+
+        return inertia('Anime/Trending', [
+            'trendingAnimes' => $response['data'],
+            'pagination' => $response['pagination']
+        ]);
+    }
+}
