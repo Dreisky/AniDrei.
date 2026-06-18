@@ -1,9 +1,9 @@
 import AppLayout from '@/Layouts/AppLayout';
 import { Link } from '@inertiajs/react';
 
-import TextHead from '@/components/text-head';
-
 import AnimeCard from '@/components/anime-card';
+import PagePaginate from '@/components/pagination';
+
 import { Flame } from 'lucide-react';
 import { route } from 'ziggy-js';
 
@@ -42,46 +42,10 @@ export default function Trending({
                 ))}
             </div>
 
-            <div className="flex items-center justify-center gap-4">
-                {pagination.current_page > 1 ? (
-                    <Link
-                        href={route('anime.page.trending', {
-                            page: pagination.current_page - 1,
-                        })}
-                        preserveScroll
-                        preserveState
-                        className="rounded border px-4 py-2 text-sm"
-                    >
-                        Previous
-                    </Link>
-                ) : (
-                    <span className="rounded border px-4 py-2 text-sm opacity-50">
-                        Previous
-                    </span>
-                )}
-
-                <span className="text-sm text-muted-foreground">
-                    Page {pagination.current_page} of{' '}
-                    {pagination.last_visible_page}
-                </span>
-
-                {pagination.has_next_page ? (
-                    <Link
-                        href={route('anime.page.trending', {
-                            page: pagination.current_page + 1,
-                        })}
-                        preserveScroll
-                        preserveState
-                        className="rounded border px-4 py-2 text-sm"
-                    >
-                        Next
-                    </Link>
-                ) : (
-                    <span className="rounded border px-4 py-2 text-sm opacity-50">
-                        Next
-                    </span>
-                )}
-            </div>
+            <PagePaginate
+                pagination={pagination}
+                routeName="anime.page.trending"
+            />
         </main>
     );
 }

@@ -15,7 +15,7 @@ import {
 
 const navLinks = [
     { label: 'Trending', href: '/trending' },
-    { label: 'Seasonal', href: '/seasonal' },
+    { label: 'Seasonal', href: '/season' },
     { label: 'Popular', href: '/popular' },
     { label: 'Upcoming', href: '/upcoming' },
 ];

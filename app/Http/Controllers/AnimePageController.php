@@ -24,4 +24,19 @@ class AnimePageController extends Controller
             'pagination' => $response['pagination']
         ]);
     }
+
+    public function season(Request $request) 
+    {
+        $page = $request->query('page', 1);
+
+        $response = Http::get('https://api.jikan.moe/v4/seasons/now', [
+            'page' => $page,
+            'limit' => 24
+        ])->json();
+
+        return inertia('Anime/Season', [
+            'seasonAnimes' => $response['data'],
+            'pagination' => $response['pagination']
+        ]);
+    }
 }
