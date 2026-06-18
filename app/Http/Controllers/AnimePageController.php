@@ -39,4 +39,20 @@ class AnimePageController extends Controller
             'pagination' => $response['pagination']
         ]);
     }
+
+    public function popular(Request $request) 
+    {
+        $page = $request->query('page', 1);
+
+        $response = Http::get('https://api.jikan.moe/v4/top/anime', [
+            'page' => $page,
+            'filter' => "bypopularity",
+            'limit' => 24
+        ])->json();
+
+        return inertia('Anime/Popular', [
+            'seasonAnimes' => $response['data'],
+            'pagination' => $response['pagination']
+        ]);
+    }
 }
