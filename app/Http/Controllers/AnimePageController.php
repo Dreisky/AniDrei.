@@ -51,7 +51,23 @@ class AnimePageController extends Controller
         ])->json();
 
         return inertia('Anime/Popular', [
-            'seasonAnimes' => $response['data'],
+            'popularAnimes' => $response['data'],
+            'pagination' => $response['pagination']
+        ]);
+    }
+
+    public function upcoming(Request $request) 
+    {
+        $page = $request->query('page', 1);
+
+        $response = Http::get('https://api.jikan.moe/v4/seasons/upcoming', [
+            'page' => $page,
+            'order_by' => "members",
+            'limit' => 24
+        ])->json();
+
+        return inertia('Anime/Upcoming', [
+            'upcomingAnimes' => $response['data'],
             'pagination' => $response['pagination']
         ]);
     }

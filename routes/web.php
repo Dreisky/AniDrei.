@@ -20,6 +20,7 @@ Route::get('/anime/{anime}/themeSongs', [AnimeController::class,  'themeSongs'])
 Route::get('/trending', [AnimePageController::class, "trending"])->name("anime.page.trending");
 Route::get('/season', [AnimePageController::class, "season"])->name("anime.page.season");
 Route::get('/popular', [AnimePageController::class, "popular"])->name("anime.page.popular");
+Route::get('/upcoming', [AnimePageController::class, "upcoming"])->name("anime.page.upcoming");
 
 
 

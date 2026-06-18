@@ -14,10 +14,10 @@ type Pagination = {
 };
 
 export default function Popular({
-    seasonAnimes,
+    popularAnimes,
     pagination,
 }: {
-    seasonAnimes: any;
+    popularAnimes: any;
     pagination: Pagination;
 }) {
     return (
@@ -32,7 +32,7 @@ export default function Popular({
             </div>
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
-                {seasonAnimes?.map((anime: any) => (
+                {popularAnimes?.map((anime: any) => (
                     <Link
                         href={route('anime.show', anime.mal_id)}
                         key={anime.mal_id}
