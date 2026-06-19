@@ -1,3 +1,8 @@
+import { Button } from './ui/button';
+import { ArrowLeft } from 'lucide-react';
+
+import { Link } from '@inertiajs/react';
+
 interface Anime {
     mal_id: number;
     title: string;
@@ -36,6 +41,16 @@ export default function HeroBanner({ anime }: HeroBannerProps) {
 
             <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
+            <div className="absolute top-0 z-10 mb-16 flex w-full items-end">
+                <div className="mx-auto w-full max-w-7xl p-6">
+                    <Link href="/">
+                        <Button className="bg-zinc-900/70 text-white">
+                            <ArrowLeft /> Back
+                        </Button>
+                    </Link>
+                </div>
+            </div>
 
             <div className="absolute inset-0 z-10 mb-16 flex items-end">
                 <div className="mx-auto flex w-full max-w-7xl items-end px-6">

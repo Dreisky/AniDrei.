@@ -53,6 +53,7 @@ export default function Index() {
                     className="rounded bg-red-100 p-2 text-red-600"
                 />
             ),
+            routeName: 'anime.page.trending',
         },
         {
             title: 'In Season',
@@ -65,6 +66,7 @@ export default function Index() {
                     className="rounded bg-blue-100 p-2 text-blue-600"
                 />
             ),
+            routeName: 'anime.page.season',
         },
         {
             title: 'Popular',
@@ -77,6 +79,7 @@ export default function Index() {
                     className="rounded bg-yellow-100 p-2 text-yellow-600"
                 />
             ),
+            routeName: 'anime.page.popular',
         },
         {
             title: 'Upcoming',
@@ -89,6 +92,7 @@ export default function Index() {
                     className="rounded bg-green-100 p-2 text-green-600"
                 />
             ),
+            routeName: 'anime.page.upcoming',
         },
     ];
 
@@ -101,7 +105,7 @@ export default function Index() {
             )}
 
             <main className="mx-auto max-w-7xl space-y-12 p-6">
-                {sections.map(({ title, data, icon, loading }) => (
+                {sections.map(({ title, data, icon, loading, routeName }) => (
                     <section key={title}>
                         <div className="mb-4 flex items-center justify-between">
                             <div className="flex items-center gap-2">
@@ -109,7 +113,7 @@ export default function Index() {
                                 <h1 className="text-xl font-bold">{title}</h1>
                             </div>
                             <Link
-                                href="#"
+                                href={route(routeName)}
                                 className="flex items-center gap-1 text-sm text-blue-500"
                             >
                                 View All <ArrowRight size={14} />
