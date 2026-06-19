@@ -4,6 +4,7 @@ import { Link } from '@inertiajs/react';
 import AnimeCard from '@/components/anime-card';
 import PagePaginate from '@/components/pagination';
 import AnimePageHeading from '@/components/anime-page-heading';
+import AnimeTypeFilter from '@/components/anime-type-filter';
 
 import { Tv } from 'lucide-react';
 import { route } from 'ziggy-js';
@@ -17,12 +18,14 @@ type Pagination = {
 export default function Season({
     seasonAnimes,
     pagination,
+    activeType,
 }: {
     seasonAnimes: any;
     pagination: Pagination;
+    activeType: string;
 }) {
     return (
-        <main className="mx-auto mt-4 max-w-7xl space-y-6 p-6">
+        <main className="mx-auto mt-4 max-w-7xl space-y-8 p-6">
             <AnimePageHeading
                 icon={
                     <Tv
@@ -33,6 +36,11 @@ export default function Season({
                 }
                 title="In Season"
                 desc="Anime airing this season"
+            />
+
+            <AnimeTypeFilter
+                routeName="anime.page.season"
+                activeType={activeType}
             />
 
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">

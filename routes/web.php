@@ -18,9 +18,9 @@ Route::get('/anime/{anime}/episodes', [AnimeController::class,  'episodes'])->na
 Route::get('/anime/{anime}/themeSongs', [AnimeController::class,  'themeSongs'])->name("anime.themeSongs");
 
 Route::get('/trending/{type?}', [AnimePageController::class, "trending"])->name("anime.page.trending");
-Route::get('/season', [AnimePageController::class, "season"])->name("anime.page.season");
-Route::get('/popular', [AnimePageController::class, "popular"])->name("anime.page.popular");
-Route::get('/upcoming', [AnimePageController::class, "upcoming"])->name("anime.page.upcoming");
+Route::get('/season/{type?}', [AnimePageController::class, "season"])->name("anime.page.season");
+Route::get('/popular/{type?}', [AnimePageController::class, "popular"])->name("anime.page.popular");
+Route::get('/upcoming/{type?}', [AnimePageController::class, "upcoming"])->name("anime.page.upcoming");
 
 
 

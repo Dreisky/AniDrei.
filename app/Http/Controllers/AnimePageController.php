@@ -32,50 +32,71 @@ class AnimePageController extends Controller
         ]);
     }
 
-    public function season(Request $request) 
+    public function season(Request $request, ?string $type = null) 
     {
         $page = $request->query('page', 1);
 
-        $response = Http::get('https://api.jikan.moe/v4/seasons/now', [
+        $params = [
             'page' => $page,
             'limit' => 24
-        ])->json();
+        ];
+
+        if($type) {
+            $params['filter'] = $type;
+        }
+
+        $response = Http::get('https://api.jikan.moe/v4/seasons/now', $params)->json();
 
         return inertia('Anime/Season', [
             'seasonAnimes' => $response['data'],
-            'pagination' => $response['pagination']
+            'pagination' => $response['pagination'],
+            'activeType' => $type ?? 'all'
         ]);
     }
 
-    public function popular(Request $request) 
+    public function popular(Request $request, ?string $type = null) 
     {
         $page = $request->query('page', 1);
 
-        $response = Http::get('https://api.jikan.moe/v4/top/anime', [
+        $params = [
             'page' => $page,
             'filter' => "bypopularity",
             'limit' => 24
-        ])->json();
+        ];
+
+        if($type) {
+            $params['type'] = $type;
+        }
+
+        $response = Http::get('https://api.jikan.moe/v4/top/anime', $params)->json();
 
         return inertia('Anime/Popular', [
             'popularAnimes' => $response['data'],
-            'pagination' => $response['pagination']
+            'pagination' => $response['pagination'],
+            'activeType' => $type ?? 'all'
         ]);
     }
 
-    public function upcoming(Request $request) 
+    public function upcoming(Request $request, ?string $type = null) 
     {
         $page = $request->query('page', 1);
 
-        $response = Http::get('https://api.jikan.moe/v4/seasons/upcoming', [
+        $params = [
             'page' => $page,
             'order_by' => "members",
             'limit' => 24
-        ])->json();
+        ];
+
+        if($type) {
+            $params['filter'] = $type;
+        }
+
+        $response = Http::get('https://api.jikan.moe/v4/seasons/upcoming', $params)->json();
 
         return inertia('Anime/Upcoming', [
             'upcomingAnimes' => $response['data'],
-            'pagination' => $response['pagination']
+            'pagination' => $response['pagination'],
+            'activeType' => $type ?? 'all'
         ]);
     }
 }
