@@ -57,6 +57,7 @@ export default function Popular({
             <PagePaginate
                 pagination={pagination}
                 routeName="anime.page.popular"
+                activeType={activeType}
             />
         </main>
     );

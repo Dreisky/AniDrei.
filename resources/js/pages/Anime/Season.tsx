@@ -57,6 +57,7 @@ export default function Season({
             <PagePaginate
                 pagination={pagination}
                 routeName="anime.page.season"
+                activeType={activeType}
             />
         </main>
     );

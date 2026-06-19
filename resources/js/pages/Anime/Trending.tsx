@@ -57,6 +57,7 @@ export default function Trending({
             <PagePaginate
                 pagination={pagination}
                 routeName="anime.page.trending"
+                activeType={activeType}
             />
         </main>
     );

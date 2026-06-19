@@ -63,6 +63,7 @@ export default function Upcoming({
             <PagePaginate
                 pagination={pagination}
                 routeName="anime.page.upcoming"
+                activeType={activeType}
             />
         </main>
     );

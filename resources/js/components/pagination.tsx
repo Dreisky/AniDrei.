@@ -1,9 +1,7 @@
 import {
     Pagination,
     PaginationContent,
-    PaginationEllipsis,
     PaginationItem,
-    PaginationLink,
     PaginationNext,
     PaginationPrevious,
 } from '@/components/ui/pagination';
@@ -18,19 +16,29 @@ type Pagination = {
 export default function PagePagination({
     pagination,
     routeName,
+    activeType,
 }: {
     pagination: Pagination;
     routeName: string;
+    activeType?: string;
 }) {
+    const buildHref = (page: number) => {
+        const params: Record<string, string | number> = { page };
+
+        if (activeType && activeType !== 'all') {
+            params.type = activeType;
+        }
+
+        return ziggyRoute(routeName, params);
+    };
+
     return (
         <Pagination>
             <PaginationContent>
                 <PaginationItem>
                     {pagination.current_page > 1 ? (
                         <PaginationPrevious
-                            href={ziggyRoute(routeName, {
-                                page: pagination.current_page - 1,
-                            })}
+                            href={buildHref(pagination.current_page - 1)}
                         />
                     ) : (
                         <PaginationPrevious className="pointer-events-none opacity-50" />
@@ -45,9 +53,7 @@ export default function PagePagination({
                 <PaginationItem>
                     {pagination.has_next_page ? (
                         <PaginationNext
-                            href={ziggyRoute(routeName, {
-                                page: pagination.current_page + 1,
-                            })}
+                            href={buildHref(pagination.current_page + 1)}
                         />
                     ) : (
                         <PaginationNext className="pointer-events-none cursor-not-allowed opacity-50" />
