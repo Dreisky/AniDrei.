@@ -4,6 +4,8 @@ import AnimeCard from '@/components/anime-card';
 import PagePagination from '@/components/pagination';
 import AnimeTypeFilter from '@/components/anime-type-filter';
 
+import { Search as IconSearch } from 'lucide-react';
+
 type Pagination = {
     current_page: number;
     has_next_page: boolean;
@@ -15,16 +17,32 @@ export default function Search({
     searchedAnimes,
     search,
     activeType,
+    length,
 }: {
     pagination: Pagination;
     searchedAnimes: any;
     search: string;
     activeType: string;
+    length: number;
 }) {
     return (
         <main className="mx-auto mt-4 max-w-7xl space-y-8 p-6">
-            <h1>Results for: {search}</h1>
-            <p>{searchedAnimes.length}</p>
+            <div className="mt-4">
+                <div className="mb-2 flex items-center gap-2">
+                    <IconSearch
+                        size={32}
+                        strokeWidth={3}
+                        className="rounded bg-blue-100 p-2 text-blue-600"
+                    />
+                    <h1 className="text-xl font-bold uppercase">
+                        Result for "{search}"
+                    </h1>
+                </div>
+
+                <p className="ms-10 text-sm text-muted-foreground">
+                    {length} Results
+                </p>
+            </div>
 
             <AnimeTypeFilter
                 activeType={activeType}

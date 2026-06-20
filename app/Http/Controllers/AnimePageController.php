@@ -124,7 +124,8 @@ class AnimePageController extends Controller
             'searchedAnimes' => $response['data'],
             'pagination' => $response['pagination'],
             'activeType' => $type ?? 'all',
-            'search' => $search
+            'search' => $search,
+            'length' => $response['pagination']['items']['total'] ?? 0,
         ]);
     }
 }

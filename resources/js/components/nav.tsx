@@ -33,6 +33,8 @@ export default function Nav() {
         if (!query) return;
 
         router.visit(route('anime.page.search', search));
+
+        setSearch('');
     };
 
     return (
