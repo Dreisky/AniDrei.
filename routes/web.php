@@ -21,6 +21,9 @@ Route::get('/trending/{type?}', [AnimePageController::class, "trending"])->name(
 Route::get('/season/{type?}', [AnimePageController::class, "season"])->name("anime.page.season");
 Route::get('/popular/{type?}', [AnimePageController::class, "popular"])->name("anime.page.popular");
 Route::get('/upcoming/{type?}', [AnimePageController::class, "upcoming"])->name("anime.page.upcoming");
+Route::get('/search/{search?}', [AnimePageController::class, "search"])->name("anime.page.search");
+
+
 
 
 

@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, router } from '@inertiajs/react';
 import { AnimatedThemeToggler } from '@/components/ui/animated-theme-toggler';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { IconSearch, IconMenu2, IconX } from '@tabler/icons-react';
+import { route } from 'ziggy-js';
 
 import {
     Sheet,
@@ -22,6 +23,17 @@ const navLinks = [
 
 export default function Nav() {
     const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+    const [search, setSearch] = useState('');
+
+    const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+        if (e.key !== 'Enter') return;
+
+        const query = search.trim();
+
+        if (!query) return;
+
+        router.visit(route('anime.page.search', search));
+    };
 
     return (
         <div className="fixed z-50 w-full border-b bg-muted/60 backdrop-blur-lg">
@@ -38,6 +50,9 @@ export default function Nav() {
                                 type="search"
                                 placeholder="Search anime..."
                                 className="w-full pl-8"
+                                value={search}
+                                onChange={(e) => setSearch(e.target.value)}
+                                onKeyDown={handleSearch}
                             />
                         </div>
                         <Button
@@ -76,6 +91,9 @@ export default function Nav() {
                                     type="search"
                                     placeholder="Search anime..."
                                     className="w-44 pl-8 lg:w-64"
+                                    value={search}
+                                    onChange={(e) => setSearch(e.target.value)}
+                                    onKeyDown={handleSearch}
                                 />
                             </div>
 
