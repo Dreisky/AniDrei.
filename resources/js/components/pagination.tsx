@@ -13,16 +13,22 @@ export default function PagePagination({
     pagination,
     routeName,
     activeType,
+    search,
 }: {
     pagination: Pagination;
     routeName: string;
     activeType?: string;
+    search?: string;
 }) {
     const buildHref = (page: number) => {
         const params: Record<string, string | number> = { page };
 
         if (activeType && activeType !== 'all') {
             params.type = activeType;
+        }
+
+        if (search) {
+            params.search = search;
         }
 
         return ziggyRoute(routeName, params);

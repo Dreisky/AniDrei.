@@ -1,4 +1,3 @@
-// components/anime-type-filter.tsx
 import { Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
 
@@ -15,19 +14,25 @@ const FILTERS = [
 export default function AnimeTypeFilter({
     routeName,
     activeType,
+    search,
 }: {
     routeName: string;
     activeType: string;
+    search?: string;
 }) {
     return (
         <div className="flex flex-wrap gap-2">
             {FILTERS.map(({ label, type }) => {
                 const isActive = (type ?? 'all') === activeType;
 
+                const params: Record<string, string> = {};
+                if (type) params.type = type;
+                if (search) params.search = search;
+
                 return (
                     <Link
                         key={label}
-                        href={route(routeName, type ? { type } : {})}
+                        href={route(routeName, params)}
                         preserveScroll
                         className={`rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
                             isActive

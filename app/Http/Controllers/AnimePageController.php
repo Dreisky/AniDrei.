@@ -100,7 +100,7 @@ class AnimePageController extends Controller
         ]);
     }
 
-    public function search(Request $request, ?string $search = null) 
+    public function search(Request $request, ?string $search = null, ?string $type = null) 
     {
         if(!$search) {
             abort(404);
@@ -114,12 +114,16 @@ class AnimePageController extends Controller
             'limit' => 24
         ];
 
+        if($type) {
+            $params['type'] = $type;
+        }
 
         $response = Http::get('https://api.jikan.moe/v4/anime', $params)->json();
 
         return inertia('Anime/Search', [
             'searchedAnimes' => $response['data'],
             'pagination' => $response['pagination'],
+            'activeType' => $type ?? 'all',
             'search' => $search
         ]);
     }
